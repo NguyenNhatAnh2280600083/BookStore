@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Success</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<th:block th:replace="~{layout::header}"></th:block>
+<div class="container mt-5 text-center">
+    <div id="success-header">
+        <h1 class="text-success" th:if="${paymentMethod != 'BANK_TRANSFER'}">Order Placed Successfully!</h1>
+        <h1 class="text-primary" th:if="${paymentMethod == 'BANK_TRANSFER'}">Waiting for Payment...</h1>
+    </div>
+    
+    <p>Thank you for your purchase.</p>
+    <p th:if="${orderId}">Order ID: <strong th:text="${orderId}"></strong></p>
+    
+    <div th:if="${paymentMethod == 'BANK_TRANSFER'}" class="mt-4 p-4 border rounded bg-light d-inline-block text-start position-relative">
+        <div id="payment-loading" class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-white bg-opacity-75" style="display: none !important; z-index: 10;">
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2 fw-bold text-primary">Đang xác nhận thanh toán...</p>
+            </div>
+        </div>
+
+        <h5 class="text-center text-primary mb-3">Thông tin chuyển khoản</h5>
+        <div class="text-center mb-3">
+            <img th:src="@{'https://qr.sepay.vn/img?acc=10003372705&bank=TPBank&amount=' + ${totalAmount != null ? totalAmount.longValue() : 0} + '&des=Thanh toan don hang ' + ${orderId} + '&template=compact'}" 
+                 alt="QR Code Chuyển khoản" 
+                 style="max-width: 200px; border: 1px solid #ddd; padding: 5px; background: white;">
+            <p class="text-muted small mt-1">Quét mã để thanh toán nhanh</p>
+        </div>
+        <p class="mb-2">Vui lòng chuyển khoản theo thông tin sau để hoàn tất đơn hàng:</p>
+        <hr>
+        <p class="mb-1"><strong>Ngân hàng:</strong> TP BANK</p>
+        <p class="mb-1"><strong>Số tài khoản:</strong> 1000 3372 705</p>
+        <p class="mb-1"><strong>Chủ tài khoản:</strong> NGUYEN NHAT ANH</p>
+        <p class="mb-0"><strong>Nội dung:</strong> Thanh toan don hang <span th:text="${orderId}"></span></p>
+        <p class="mb-0"><strong>Số tiền:</strong> <span th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></span></p>
+        <hr>
+        <p class="text-muted small fst-italic mb-0 text-center">Hệ thống sẽ tự động xác nhận khi nhận được tiền (3-5s).</p>
+        <!-- Nút xác nhận thủ công -->
+        <div class="text-center mt-3">
+             <button onclick="confirmTransfer()" class="btn btn-outline-success btn-sm">
+                 <i class="bi bi-check-circle"></i> Tôi đã chuyển khoản
+             </button>
+        </div>
+    </div>
+
+    <br><br>
+    <a href="/book" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var orderId = /*[[${orderId}]]*/ 0;
+    var isPaid = false;
+    
+    // Hàm xác nhận thủ công (giữ lại cho user muốn click)
+    function confirmTransfer() {
+        if (!orderId) {
+             Swal.fire({
+                 icon: 'error',
+                 title: 'Lỗi',
+                 text: 'Không tìm thấy thông tin đơn hàng!'
+             }).then(() => {
+                 window.location.href = "/orders";
+             });
+             return;
+        }
+
+        // Hiển thị loading
+        document.getElementById('payment-loading').style.setProperty('display', 'flex', 'important');
+
+        // Gọi API check status thay vì confirm cứng
+        // Hoặc có thể gọi endpoint confirm nếu muốn user force check
+        // Ở đây ta gọi check status để xem server nhận được chưa
+        fetch('/orders/status/' + orderId)
+        .then(response => response.text())
+        .then(status => {
+            if (status === 'PAID') {
+                 handleSuccess();
+            } else {
+                 document.getElementById('payment-loading').style.setProperty('display', 'none', 'important');
+                 Swal.fire({
+                     icon: 'info',
+                     title: 'Chưa nhận được thanh toán',
+                     text: 'Hệ thống chưa nhận được thông tin chuyển khoản. Vui lòng đợi thêm một chút hoặc kiểm tra lại ngân hàng của bạn.',
+                     confirmButtonText: 'Đóng'
+                 });
+            }
+        })
+        .catch(error => {
+            document.getElementById('payment-loading').style.setProperty('display', 'none', 'important');
+            console.error('Error:', error);
+        });
+    }
+
+    function handleSuccess() {
+        if (isPaid) return;
+        isPaid = true;
+        
+        document.getElementById('payment-loading').style.setProperty('display', 'flex', 'important');
+        
+        Swal.fire({
+            icon: 'success',
+            title: 'Thanh toán thành công!',
+            text: 'Cảm ơn bạn đã mua hàng. Đơn hàng đã được xác nhận.',
+            timer: 3000,
+            showConfirmButton: false
+        }).then(() => {
+            window.location.href = "/orders/" + orderId;
+        });
+    }
+
+    // Hàm tự động kiểm tra trạng thái thanh toán (Polling)
+    function checkPaymentStatus() {
+        if (!orderId || isPaid) return;
+
+        fetch('/orders/status/' + orderId)
+        .then(response => response.text())
+        .then(status => {
+            console.log("Order Status: " + status);
+            if (status && status.trim() === 'PAID') {
+                handleSuccess();
+            }
+        })
+        .catch(err => console.error("Error checking status:", err));
+    }
+
+    // Kiểm tra ngay khi tải trang
+    if (orderId) {
+        checkPaymentStatus();
+        setInterval(checkPaymentStatus, 2000);
+    }
+    /*]]>*/
+</script>
+<th:block th:replace="~{layout::footer}"></th:block>
+</body>
+</html>

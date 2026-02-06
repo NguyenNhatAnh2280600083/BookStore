@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Access Denied</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{layout::header}"></th:block>
+
+<div class="container mt-5">
+    <div class="alert alert-danger text-center">
+        <h3>403 - Access Denied</h3>
+        <p>You do not have permission to access this page.</p>
+        <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+    </div>
+</div>
+
+<th:block th:replace="~{layout::footer}"></th:block>
+</body>
+</html>

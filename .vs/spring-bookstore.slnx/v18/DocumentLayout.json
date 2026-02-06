@@ -1,0 +1,160 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\spring-bookstore\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\book\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\edit.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\book\\edit.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\create.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\book\\create.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\resources\\templates\\home\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\home\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\list_api.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\book\\list_api.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\resources\\templates\\home\\index.html",
+              "RelativeDocumentMoniker": "src\\main\\resources\\templates\\home\\index.html",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\resources\\templates\\home\\index.html",
+              "RelativeToolTip": "src\\main\\resources\\templates\\home\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-05T06:07:36.186Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "list_api.html",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\list_api.html",
+              "RelativeDocumentMoniker": "src\\main\\resources\\templates\\book\\list_api.html",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\list_api.html",
+              "RelativeToolTip": "src\\main\\resources\\templates\\book\\list_api.html",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACEAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-05T06:06:42.605Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\index.html",
+              "RelativeDocumentMoniker": "src\\main\\resources\\templates\\book\\index.html",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\index.html",
+              "RelativeToolTip": "src\\main\\resources\\templates\\book\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-05T06:06:41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "edit.html",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\edit.html",
+              "RelativeDocumentMoniker": "src\\main\\resources\\templates\\book\\edit.html",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\edit.html",
+              "RelativeToolTip": "src\\main\\resources\\templates\\book\\edit.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-05T06:06:40.323Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "create.html",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\create.html",
+              "RelativeDocumentMoniker": "src\\main\\resources\\templates\\book\\create.html",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\resources\\templates\\book\\create.html",
+              "RelativeToolTip": "src\\main\\resources\\templates\\book\\create.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-05T06:06:34.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ApiController.java",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java",
+              "RelativeDocumentMoniker": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java",
+              "RelativeToolTip": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\ApiController.java",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001630|",
+              "WhenOpened": "2026-02-05T06:04:35.158Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BookController.java",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java",
+              "RelativeDocumentMoniker": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java",
+              "RelativeToolTip": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\BookController.java",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001630|",
+              "WhenOpened": "2026-02-05T06:04:34.34Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HomeController.java",
+              "DocumentMoniker": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java",
+              "RelativeDocumentMoniker": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java",
+              "ToolTip": "D:\\spring-bookstore\\src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java",
+              "RelativeToolTip": "src\\main\\java\\fit\\hutech\\spring_bookstore\\controllers\\HomeController.java",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001630|",
+              "WhenOpened": "2026-02-05T06:04:30.453Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

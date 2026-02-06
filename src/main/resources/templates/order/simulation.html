@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Bank Gateway</title>
+</head>
+<body>
+    <section layout:fragment="content" class="container mt-4">
+        <h2 class="text-center mb-4">Giả Lập Cổng Thanh Toán (Bank Gateway Simulator)</h2>
+        <div class="alert alert-info">
+            Đây là trang dành cho Developer để giả lập tín hiệu "Tiền đã về" từ Ngân hàng (Webhook) mà không cần Postman hay chuyển khoản thật.
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Danh sách đơn hàng chờ thanh toán (PENDING)</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Khách hàng</th>
+                            <th>Tổng tiền</th>
+                            <th>Nội dung chuyển khoản</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}">
+                            <td th:text="${order.id}"></td>
+                            <td th:text="${order.customerName}"></td>
+                            <td th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                            <td><span class="badge bg-secondary" th:text="'Thanh toan don hang ' + ${order.id}"></span></td>
+                            <td>
+                                <button class="btn btn-success btn-sm" th:onclick="'confirmPayment(' + ${order.id} + ')'">
+                                    <i class="fas fa-check-circle"></i> Giả lập "Tiền đã về"
+                                </button>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(orders)}">
+                            <td colspan="5" class="text-center text-muted py-4">
+                                Không có đơn hàng nào đang chờ thanh toán.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            function confirmPayment(orderId) {
+                if(!confirm('Bạn có chắc chắn muốn giả lập nhận tiền cho đơn hàng #' + orderId + '?')) return;
+
+                fetch('/orders/confirm-payment/' + orderId, {
+                    method: 'POST'
+                })
+                .then(response => response.text())
+                .then(data => {
+                    if (data === 'success') {
+                        alert('Đã gửi tín hiệu xác nhận thành công!');
+                        location.reload();
+                    } else {
+                        alert('Lỗi: ' + data);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            }
+        </script>
+    </section>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book List (API Mode)</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<th:block th:replace="~{layout::header}"></th:block>
+
+<div class="container mt-4">
+    <h1 class="text-center text-primary">Danh sách sách (Load bằng API)</h1>
+    <hr>
+    
+    <table class="table table-bordered table-striped" id="book-table">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // 1. Gọi API lấy danh sách sách ngay khi tải trang
+        loadBooks();
+
+        function loadBooks() {
+            $.ajax({
+                url: '/api/v1/books', // Gọi đến ApiController vừa tạo
+                type: 'GET',
+                success: function(data) {
+                    let tableBody = '';
+                    // Duyệt qua từng cuốn sách trả về
+                    $.each(data, function(index, book) {
+                        tableBody += `
+                            <tr id="book-${book.id}">
+                                <td>${book.id}</td>
+                                <td>${book.title}</td>
+                                <td>${book.author}</td>
+                                <td>${book.price} VNĐ</td>
+                                <td>${book.category}</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteBook(${book.id})">Delete (API)</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    // Vẽ lại bảng
+                    $('#book-table tbody').html(tableBody);
+                },
+                error: function(err) {
+                    console.log('Lỗi tải sách:', err);
+                    alert('Không thể tải dữ liệu từ API');
+                }
+            });
+        }
+
+        // 2. Hàm xóa sách bằng API
+        window.deleteBook = function(id) {
+            if (confirm('Bạn có chắc muốn xóa sách này bằng API không?')) {
+                $.ajax({
+                    url: '/api/v1/books/' + id,
+                    type: 'DELETE',
+                    success: function() {
+                        alert('Xóa thành công!');
+                        // Xóa dòng đó trên giao diện luôn cho nhanh
+                        $(`#book-${id}`).remove();
+                    },
+                    error: function(err) {
+                        alert('Lỗi khi xóa sách!');
+                    }
+                });
+            }
+        };
+    });
+</script>
+
+<th:block th:replace="~{layout::footer}"></th:block>
+</body>
+</html>

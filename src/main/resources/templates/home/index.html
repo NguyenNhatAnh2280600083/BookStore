@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Hutech Bookstore - Trang chủ</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <style>
+        .home-hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.7), rgba(30, 41, 59, 0.7)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            /* Để sử dụng ảnh local: tải ảnh về src/main/resources/static/images/hutech-bg.jpg và đổi url thành: url('/images/hutech-bg.jpg') */
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            margin-top: -1.5rem; /* Offset navbar padding if needed, depending on layout */
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            color: var(--primary-color);
+        }
+        
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <th:block th:replace="~{layout::header}"></th:block>
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">ĐẠI HỌC CÔNG NGHỆ TP.HCM (HUTECH)</h1>
+            <p class="lead mb-5 fs-3" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Tri thức - Đạo đức - Sáng tạo</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/book" class="btn btn-primary cta-btn border-0" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
+                    <i class="bi bi-book-half me-2"></i>Mua sách ngay
+                </a>
+                <a href="/register" sec:authorize="!isAuthenticated()" class="btn btn-light cta-btn text-primary">
+                    <i class="bi bi-person-plus-fill me-2"></i>Đăng ký thành viên
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section (New) -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4 text-primary">Giới thiệu chung</h2>
+                    <p class="lead text-muted">HUTECH - Điểm đến của tri thức và thành công</p>
+                    <p>Được thành lập ngày 26/4/1995, Trường Đại học Công nghệ TP.HCM (HUTECH) đã không ngừng phát triển và khẳng định vị thế là một trong những trường đại học hàng đầu trong hệ thống giáo dục Việt Nam.</p>
+                    <p>Với tôn chỉ <strong>"Tri thức - Đạo đức - Sáng tạo"</strong>, HUTECH cam kết mang đến môi trường học tập hiện đại, năng động, giúp sinh viên phát triển toàn diện kiến thức và kỹ năng nghề nghiệp.</p>
+                    <a href="https://www.hutech.edu.vn/homepage/gioi-thieu-hutech/t-ng-quan" target="_blank" class="btn btn-outline-primary mt-3">Xem thêm về HUTECH</a>
+                </div>
+                <div class="col-md-6">
+                    <a href="https://www.hutech.edu.vn/homepage/gioi-thieu-hutech/t-ng-quan" target="_blank" title="Xem thông tin chi tiết về HUTECH">
+                        <img src="https://file1.hutech.edu.vn/file/editor/homepage/stories/hinh309/logo-30-nam.png" 
+                             onerror="this.src='https://cdn.haitrieu.com/wp-content/uploads/2021/09/Logo-DH-CONG-NGHE-TPHCM-HUTECH.png'"
+                             alt="HUTECH Campus - Nhấn để xem chi tiết" class="img-fluid rounded-3 shadow hover-scale">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Tại sao chọn HUTECH Bookstore?</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-journal-bookmark-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Tài liệu Chính Quy</h3>
+                        <p class="text-muted">Cung cấp đầy đủ giáo trình, tài liệu tham khảo cho hơn 60 ngành đào tạo tại HUTECH.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-globe"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Môi Trường Hiện Đại</h3>
+                        <p class="text-muted">Hệ thống đặt sách trực tuyến tiện lợi, hỗ trợ sinh viên tiếp cận tri thức mọi lúc mọi nơi.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Thanh Toán An Toàn</h3>
+                        <p class="text-muted">Hỗ trợ thanh toán đa dạng: Tiền mặt, Chuyển khoản (SePay), Ví điện tử với bảo mật cao.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories Preview -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6">Danh Mục Nổi Bật</h2>
+                <div class="mx-auto mt-3" style="width: 60px; height: 4px; background: var(--primary-color); border-radius: 2px;"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card bg-dark text-white border-0 overflow-hidden rounded-4" style="height: 300px;">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img h-100 w-100" style="object-fit: cover; opacity: 0.6; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="Education Books">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
+                            <h3 class="card-title fw-bold">Giáo Trình HUTECH</h3>
+                            <p class="card-text">Tài liệu học tập chính quy cho sinh viên các khoa.</p>
+                            <a href="/book" class="btn btn-outline-light rounded-pill align-self-start mt-2">Xem ngay</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-dark text-white border-0 overflow-hidden rounded-4" style="height: 300px;">
+                        <img src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img h-100 w-100" style="object-fit: cover; opacity: 0.6; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="IT Books">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
+                            <h3 class="card-title fw-bold">Công Nghệ Thông Tin</h3>
+                            <p class="card-text">Sách lập trình, thuật toán, AI và công nghệ mới.</p>
+                            <a href="/book" class="btn btn-outline-light rounded-pill align-self-start mt-2">Xem ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-3">Bạn đã sẵn sàng học tập?</h2>
+            <p class="lead mb-4">Khám phá kho tàng tri thức ngay hôm nay cùng Hutech Bookstore.</p>
+            <a href="/book" class="btn btn-light btn-lg rounded-pill px-5 text-primary fw-bold shadow">
+                Khám Phá Ngay
+            </a>
+        </div>
+    </section>
+
+    <th:block th:replace="~{layout::footer}"></th:block>
+</body>
+</html>
