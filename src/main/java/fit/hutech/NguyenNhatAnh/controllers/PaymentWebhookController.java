@@ -9,6 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -62,13 +64,12 @@ public class PaymentWebhookController {
         return ResponseEntity.ok("Success");
     }
 
-    // Helper method Ä‘á»ƒ trÃ­ch xuáº¥t sá»‘ tá»« chuá»—i
+    // Helper method để trích xuất Order ID từ nội dung chuyển khoản
     private Long extractOrderId(String content) {
-        if (content == null) return null;
+        if (content == null || content.trim().isEmpty()) return null;
         
-        // Æ¯u tiÃªn tÃ¬m pattern "don hang <sá»‘>" hoáº·c "DH<sá»‘>"
-        // Case insensitive
-        Pattern specificPattern = Pattern.compile("(?:don\\s*hang|dh)\\s*(\\d+)", Pattern.CASE_INSENSITIVE);
+        // 1. Tìm pattern "don hang <số>" hoặc "dh<số>" hoặc "order <số>"
+        Pattern specificPattern = Pattern.compile("(?:don\\s*hang|dh|order)\\s*(\\d+)", Pattern.CASE_INSENSITIVE);
         Matcher specificMatcher = specificPattern.matcher(content);
         if (specificMatcher.find()) {
             try {
@@ -78,19 +79,26 @@ public class PaymentWebhookController {
             }
         }
 
-        // Fallback: TÃ¬m sá»‘ nguyÃªn cuá»‘i cÃ¹ng trong chuá»—i náº¿u khÃ´ng khá»›p pattern cá»¥ thá»ƒ
+        // 2. Nếu không tìm thấy pattern cụ thể, thử tìm các số trong chuỗi
         Pattern pattern = Pattern.compile("\\d+");
         Matcher matcher = pattern.matcher(content);
         
-        Long foundId = null;
+        List<Long> potentialIds = new ArrayList<>();
         while (matcher.find()) {
             try {
-                foundId = Long.parseLong(matcher.group());
+                potentialIds.add(Long.parseLong(matcher.group()));
             } catch (NumberFormatException e) {
                 // Ignore very long numbers
             }
         }
-        return foundId;
+
+        // Nếu chỉ có duy nhất một số, đó có thể là Order ID
+        if (potentialIds.size() == 1) {
+            return potentialIds.get(0);
+        }
+
+        // Nếu có nhiều số và không có prefix, chúng ta không thể chắc chắn
+        return null;
     }
 }
 

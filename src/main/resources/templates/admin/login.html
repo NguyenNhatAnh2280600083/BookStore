@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Login - Hutech Bookstore</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #111827);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-login-card {
+            max-width: 420px;
+            width: 100%;
+            border-radius: 1.25rem;
+            background: #020617;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            padding: 2.25rem 2rem;
+            color: #e5e7eb;
+        }
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background-color: rgba(239, 68, 68, 0.12);
+            color: #fecaca;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .admin-title {
+            margin-top: 1.1rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .admin-subtitle {
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        .form-label {
+            font-size: 0.8rem;
+            color: #e5e7eb;
+            margin-bottom: 0.35rem;
+        }
+        .form-control {
+            background-color: #020617;
+            border-radius: 0.7rem;
+            border: 1px solid #1f2937;
+            color: #e5e7eb;
+            font-size: 0.9rem;
+        }
+        .form-control:focus {
+            background-color: #020617;
+            border-color: #f97316;
+            box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+        }
+        .btn-admin {
+            width: 100%;
+            border-radius: 0.7rem;
+            border: none;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: #f9fafb;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-admin:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 15px 25px -10px rgba(248, 113, 113, 0.5);
+        }
+        .alert-custom {
+            font-size: 0.8rem;
+            border-radius: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .alert-error {
+            background-color: rgba(248, 113, 113, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fecaca;
+        }
+        .alert-success {
+            background-color: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            color: #bbf7d0;
+        }
+        .admin-meta {
+            margin-top: 1.2rem;
+            font-size: 0.78rem;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-meta a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+        .admin-meta a:hover {
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+<div class="admin-login-card">
+    <div class="mb-3">
+        <span class="admin-badge">
+            <i class="bi bi-shield-lock-fill"></i>
+            Admin Portal
+        </span>
+        <h1 class="admin-title">Đăng nhập quản trị</h1>
+        <p class="admin-subtitle">Khu vực quản trị chỉ dành cho tài khoản có quyền ADMIN.</p>
+    </div>
+
+    <div th:if="${param.error}" class="alert alert-custom alert-error">
+        Sai tên đăng nhập hoặc mật khẩu, hoặc không đủ quyền truy cập.
+    </div>
+    <div th:if="${param.logout}" class="alert alert-custom alert-success">
+        Bạn đã đăng xuất khỏi khu vực quản trị.
+    </div>
+
+    <form th:action="@{/admin/login}" method="post">
+        <div class="mb-3">
+            <label for="username" class="form-label">Tên đăng nhập</label>
+            <input type="text" class="form-control" id="username" name="username" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="remember-me" name="remember-me">
+            <label class="form-check-label" for="remember-me">Ghi nhớ đăng nhập</label>
+        </div>
+        <button type="submit" class="btn btn-admin">
+            Đăng nhập Admin
+        </button>
+    </form>
+
+    <div class="admin-meta">
+        <span>Hutech Bookstore Admin</span>
+        <a th:href="@{/login}">Đăng nhập trang người dùng</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

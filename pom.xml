@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>fit.hutech</groupId>
-	<artifactId>NguyenNhatAnh_BookStorre</artifactId>
+	<artifactId>NguyenNhatAnh_BookStore</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>NguyenNhatAnh_BookStorre</name>
+	<name>NguyenNhatAnh_BookStore</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>

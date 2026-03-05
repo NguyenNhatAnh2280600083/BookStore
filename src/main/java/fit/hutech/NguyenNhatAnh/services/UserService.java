@@ -36,6 +36,10 @@ public class UserService implements UserDetailsService {
         userRepository.save(user);
     }
 
+    public void update(User user) {
+        userRepository.save(user);
+    }
+
     // --- HÃ€M Má»šI THÃŠM Äá»‚ FIX Lá»–I ---
     public void saveOauthUser(String email, String name) {
         // Kiá»ƒm tra xem Ä‘Ã£ cÃ³ user nÃ y chÆ°a, náº¿u cÃ³ rá»“i thÃ¬ thÃ´i khÃ´ng táº¡o láº¡i
@@ -94,5 +98,9 @@ public class UserService implements UserDetailsService {
 
     public User getUserById(Long id) {
         return userRepository.findById(id).orElse(null);
+    }
+
+    public void deleteUserById(Long id) {
+        userRepository.deleteById(id);
     }
 }

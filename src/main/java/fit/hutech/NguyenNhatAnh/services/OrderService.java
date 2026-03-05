@@ -70,7 +70,7 @@ public class OrderService {
     }
 
     public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+        return orderRepository.findAllByOrderByOrderDateDesc();
     }
     
     public List<Order> getOrdersByEmail(String email) {
@@ -90,11 +90,32 @@ public class OrderService {
     }
 
     public void deleteOrder(Long id) {
-        orderRepository.deleteById(id);
+        Order order = orderRepository.findById(id).orElse(null);
+        if (order != null) {
+            // Nếu đơn hàng chưa bị hủy và chưa thanh toán, hoàn trả tồn kho trước khi xóa
+            if (!"CANCELLED".equalsIgnoreCase(order.getStatus()) && !"PAID".equalsIgnoreCase(order.getStatus())) {
+                for (OrderDetail detail : order.getOrderDetails()) {
+                    Book book = detail.getBook();
+                    book.setQuantity(book.getQuantity() + detail.getQuantity());
+                    bookRepository.save(book);
+                }
+            }
+            orderRepository.delete(order);
+        }
     }
 
     public void updateOrderStatus(Long orderId, String status) {
         Order order = orderRepository.findById(orderId).orElseThrow(() -> new RuntimeException("Order not found"));
+        
+        // Nếu chuyển sang CANCELLED, hoàn trả tồn kho
+        if ("CANCELLED".equalsIgnoreCase(status) && !"CANCELLED".equalsIgnoreCase(order.getStatus())) {
+            for (OrderDetail detail : order.getOrderDetails()) {
+                Book book = detail.getBook();
+                book.setQuantity(book.getQuantity() + detail.getQuantity());
+                bookRepository.save(book);
+            }
+        }
+        
         order.setStatus(status);
         orderRepository.save(order);
     }

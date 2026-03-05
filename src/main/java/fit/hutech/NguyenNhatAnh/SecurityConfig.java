@@ -2,6 +2,7 @@ package fit.hutech.NguyenNhatAnh;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -38,6 +39,36 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(1)
+    public SecurityFilterChain adminSecurityFilterChain(@NotNull HttpSecurity http) throws Exception {
+        return http
+            .securityMatcher("/admin/**")
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/admin/login")
+                .permitAll()
+                .anyRequest().hasAnyAuthority("ADMIN")
+            )
+            .formLogin(formLogin -> formLogin
+                .loginPage("/admin/login")
+                .loginProcessingUrl("/admin/login")
+                .defaultSuccessUrl("/admin/users", true)
+                .failureUrl("/admin/login?error")
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutUrl("/admin/logout")
+                .logoutSuccessUrl("/admin/login?logout")
+                .deleteCookies("JSESSIONID")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .permitAll()
+            )
+            .build();
+    }
+
+    @Bean
+    @Order(2)
     public SecurityFilterChain securityFilterChain(@NotNull HttpSecurity http) throws Exception {
         return http
             .csrf(csrf -> csrf.disable())
@@ -46,8 +77,6 @@ public class SecurityConfig {
                 .permitAll()
                 .requestMatchers("/api/**")
                 .permitAll()
-                .requestMatchers("/admin/**")
-                .hasAnyAuthority("ADMIN")
                 .requestMatchers("/book/edit/**", "/book/add", "/book/delete")
                 .hasAnyAuthority("ADMIN")
                 .requestMatchers("/book")
@@ -67,7 +96,6 @@ public class SecurityConfig {
             .formLogin(formLogin -> formLogin
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
-                // Sá»¬A: ÄÄƒng nháº­p thÆ°á»ng cÅ©ng vÃ o /books
                 .defaultSuccessUrl("/book", true) 
                 .failureUrl("/login?error")
                 .permitAll()
@@ -81,8 +109,6 @@ public class SecurityConfig {
                 .successHandler((request, response, authentication) -> {
                     var oidcUser = (DefaultOAuth2User) authentication.getPrincipal();
                     userService.saveOauthUser(oidcUser.getAttribute("email"), oidcUser.getAttribute("name"));
-                    
-                    // --- Sá»¬A QUAN TRá»ŒNG: Chuyá»ƒn hÆ°á»›ng vá» /books ---
                     response.sendRedirect("/book");
                 })
             )   

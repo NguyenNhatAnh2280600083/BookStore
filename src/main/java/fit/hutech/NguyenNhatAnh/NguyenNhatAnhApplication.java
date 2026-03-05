@@ -1,5 +1,7 @@
 package fit.hutech.NguyenNhatAnh;	
 
+import java.util.Collections;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +9,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class NguyenNhatAnhApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(NguyenNhatAnhApplication.class, args);
+		SpringApplication app = new SpringApplication(NguyenNhatAnhApplication.class);
+		app.setDefaultProperties(Collections.singletonMap("spring.config.name", "NguyenNhatAnhapplication"));
+		app.run(args);
 	}
 
 }

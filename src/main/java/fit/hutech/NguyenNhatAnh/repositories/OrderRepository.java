@@ -12,4 +12,5 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByEmail(String email);
     List<Order> findByUser(User user);
     List<Order> findByStatus(String status);
+    List<Order> findAllByOrderByOrderDateDesc();
 }

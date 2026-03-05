@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -20,6 +21,11 @@ public class AdminController {
     
     @Autowired
     private RoleRepository roleRepository;
+
+    @GetMapping("/login")
+    public String adminLogin() {
+        return "admin/login";
+    }
 
     @GetMapping("/users")
     public String listUsers(Model model) {
@@ -55,11 +61,24 @@ public class AdminController {
                     }
                 }
             }
-            userService.save(user);
+            userService.update(user);
         }
         return "redirect:/admin/users";
     }
 
+    @GetMapping("/users/delete/{id}")
+    public String deleteUser(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        User user = userService.getUserById(id);
+        if (user != null) {
+            String username = user.getUsername();
+            userService.deleteUserById(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Đã xoá user \"" + username + "\" thành công.");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMessage", "User không tồn tại hoặc đã bị xoá.");
+        }
+        return "redirect:/admin/users";
+    }
+
+
     // Chat dashboard removed
 }
-
